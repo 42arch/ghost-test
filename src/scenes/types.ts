@@ -55,52 +55,52 @@ export interface SceneRenderContext {
     state: StainedGlassInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 06 Suzhou Embroidery */
+  /** Optional interactive hover/click/drag state for Era 05 Suzhou Embroidery */
   embroideryInteraction?: {
     state: EmbroideryInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 07 Renaissance Parchment Codex */
+  /** Optional interactive hover/click state for Era 06 Renaissance Parchment Codex */
   renaissanceParchmentInteraction?: {
     state: RenaissanceParchmentInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 08 Victorian Zoetrope */
+  /** Optional interactive hover/click/drag state for Era 07 Victorian Zoetrope */
   zoetropeInteraction?: {
     state: ZoetropeInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 06 Architectural Cyanotype */
+  /** Optional interactive hover/click/drag state for Era 08 Architectural Cyanotype */
   cyanotypeInteraction?: {
     state: CyanotypeInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 07 Bauhaus */
+  /** Optional interactive hover/click state for Era 09 Bauhaus */
   bauhausInteraction?: {
     state: BauhausInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 08 1930s Rubber-Hose */
+  /** Optional interactive hover/click/drag state for Era 10 1930s Rubber-Hose */
   rubberhoseInteraction?: {
     state: RubberhoseInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 09 CMYK Halftone Comic */
+  /** Optional interactive hover/click/drag state for Era 11 CMYK Halftone Comic */
   halftoneInteraction?: {
     state: HalftoneInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 10 Analog Vector Oscilloscope */
+  /** Optional interactive hover/click state for Era 12 Analog Vector Oscilloscope */
   oscilloscopeInteraction?: {
     state: OscilloscopeInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 11 Midnight Neon */
+  /** Optional interactive hover/click state for Era 13 Midnight Neon */
   neonInteraction?: {
     state: NeonInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 12 8-Bit Pixel Cartridge */
+  /** Optional interactive hover/click state for Era 14 8-Bit Pixel Cartridge */
   pixelGameInteraction?: {
     state: PixelGameInteractionState;
     nowMs: number;
@@ -125,17 +125,17 @@ export interface SceneRenderContext {
     state: PapercutInteractionState;
     nowMs: number;
   };
-  /** Optional interactive vertical drag/swipe/like state for Era 19 TikTok Feed */
+  /** Optional interactive vertical drag/swipe/like state for Era 21 TikTok Feed */
   tiktokInteraction?: {
     state: TiktokInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 20 Generative Particle Field */
+  /** Optional interactive hover/click state for Era 19 Generative Particle Field */
   particlesInteraction?: {
     state: ParticlesInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click/drag state for Era 17 Live Browser Inspector */
+  /** Optional interactive hover/click/drag state for Era 20 Live Browser Inspector */
   devtoolsInteraction?: {
     state: DevtoolsInteractionState;
     nowMs: number;
@@ -163,27 +163,27 @@ export interface WebGLSceneRenderContext {
     state: ClayInteractionState;
     nowMs: number;
   };
-  /** Optional interactive state for Era 03 Gothic Stained Glass */
+  /** Optional interactive state for Era 04 Gothic Stained Glass */
   stainedGlassInteraction?: {
     state: StainedGlassInteractionState;
     nowMs: number;
   };
-  /** Optional interactive state for Era 04 Suzhou Embroidery */
+  /** Optional interactive state for Era 05 Suzhou Embroidery */
   embroideryInteraction?: {
     state: EmbroideryInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 10 Analog Vector Oscilloscope */
+  /** Optional interactive hover/click state for Era 12 Analog Vector Oscilloscope */
   oscilloscopeInteraction?: {
     state: OscilloscopeInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 13 Lowpoly 3D Lab */
+  /** Optional interactive hover/click state for Era 15 Lowpoly 3D Lab */
   lowpolyInteraction?: {
     state: LowpolyInteractionState;
     nowMs: number;
   };
-  /** Optional interactive hover/click state for Era 16 Generative Particle Field */
+  /** Optional interactive hover/click state for Era 19 Generative Particle Field */
   particlesInteraction?: {
     state: ParticlesInteractionState;
     nowMs: number;

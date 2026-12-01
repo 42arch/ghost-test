@@ -154,15 +154,15 @@ test('outro choreography progresses through panorama, zoom + flashes, subtitle 2
   const pano = evaluateTimeline(outroStart + 1.2);
   assert.equal(pano.segment.kind, 'outro');
   assert.ok(pano.outro.subtitle1Opacity > 0.8);
-  assert.equal(pano.outro.zoomTo16, 0);
+  assert.equal(pano.outro.zoomToSouvenir, 0);
 
   const flashMoment = evaluateTimeline(outroStart + 3.52);
   assert.ok(flashMoment.outro.flashIntensity > 0.5);
-  assert.ok(flashMoment.outro.zoomTo16 > 0.2);
+  assert.ok(flashMoment.outro.zoomToSouvenir > 0.2);
 
   const sub2Moment = evaluateTimeline(outroStart + 7.0);
   assert.ok(sub2Moment.outro.subtitle2Opacity > 0.8);
-  assert.equal(sub2Moment.outro.zoomTo16, 1);
+  assert.equal(sub2Moment.outro.zoomToSouvenir, 1);
 
   const finalBeat = evaluateTimeline(outroStart + 9.7);
   assert.ok(finalBeat.outro.ghostPeekProgress > 0.8);

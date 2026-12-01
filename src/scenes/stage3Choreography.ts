@@ -664,7 +664,7 @@ export interface OscilloscopeChoreography {
 }
 
 /**
- * Computes a strictly forward-monotonic horizontal screenX (0..1) for Era 10 so the
+ * Computes a strictly forward-monotonic horizontal screenX (0..1) for Era 12 so the
  * Little Ghost glides seamlessly along the CRT carrier wave, pauses gently right beside
  * the Lissajous vortex at Bar-2 highlight (~0.422), and matches `rawScreenX` identically
  * near both era borders (lt <= 1.0 or lt >= 5.0) without ever jumping or reversing.

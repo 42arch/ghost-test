@@ -124,7 +124,7 @@ export function drawEraStampCard(
 
 /**
  * Draws an authentic 8-bit pixel-art postage stamp & stepped pixel postmark title card
- * for Era 10 (no smooth arcs, no rounded corners, no blurry shadows).
+ * for Era 14 (no smooth arcs, no rounded corners, no blurry shadows).
  */
 function drawPixel8BitStampCard(
   ctx: CanvasRenderingContext2D,

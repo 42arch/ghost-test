@@ -26,8 +26,8 @@ interface DevToolsOverlayProps {
 const TABS: readonly DevtoolsInspectorTab[] = ['Elements', 'Styles', 'Motion', 'Box'];
 
 /**
- * Era 17: Live Original Browser Inspector Side Panel (HD Retina HTML/SVG Layer).
- * Synchronizes its left clip edge with `timeline.seamScreenX` across the 16->17 border
+ * Era 20: Live Original Browser Inspector Side Panel (HD Retina HTML/SVG Layer).
+ * Synchronizes its left clip edge with `timeline.seamScreenX` across the 19->20 border
  * and lets users click live CSS properties, Box Model toggles, wink triggers, and reset controls
  * to manipulate the canvas Little Ghost in real time.
  */

@@ -52,16 +52,16 @@ test('midiToFreq computes accurate equal-temperament frequencies', () => {
 });
 
 test('getSoundProfileForSegment falls back safely for unknown ids', () => {
-  assert.equal(getSoundProfileForSegment('12-pixel-game').voiceType, 'chiptune');
+  assert.equal(getSoundProfileForSegment('14-pixel-game').voiceType, 'chiptune');
   assert.equal(getSoundProfileForSegment('non-existent').segmentId, 'intro');
 });
 
 test('resolveStepEventsBetween emits beat-locked notes and prevents seek bursts', () => {
-  // Normal 0.28s forward tick in Era 12 (16th-note subdivisions = 0.125s):
+  // Normal 0.28s forward tick in Era 14 (16th-note subdivisions = 0.125s):
   // spans step 2 (0.25s, active), step 3 (0.375s, rest), and step 4 (0.50s, active)
-  const era12Start = SEGMENTS.find((s) => s.id === '12-pixel-game')!.startTime;
-  const steps = resolveStepEventsBetween(era12Start + 0.24, era12Start + 0.52);
-  assert.ok(steps.every((e) => e.kind === 'step' && e.segmentId === '12-pixel-game'));
+  const era14Start = SEGMENTS.find((s) => s.id === '14-pixel-game')!.startTime;
+  const steps = resolveStepEventsBetween(era14Start + 0.24, era14Start + 0.52);
+  assert.ok(steps.every((e) => e.kind === 'step' && e.segmentId === '14-pixel-game'));
   assert.equal(steps.length, 2);
   assert.equal(steps[0].kind === 'step' && steps[0].stepIndex, 2);
   assert.equal(steps[1].kind === 'step' && steps[1].stepIndex, 4);

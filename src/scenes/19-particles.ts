@@ -94,7 +94,7 @@ function sampleGhostSwarmPoint(rand: () => number, edgeBias: boolean): [number, 
 
 /**
  * Generates a crisp target coordinate along the CSS Box-Model dashed perimeter,
- * 4 corner resize handle squares, and crosshair guidelines matching Era 15's ghost box!
+ * 4 corner resize handle squares, and crosshair guidelines matching Era 20's ghost box!
  */
 function sampleCssBoxSnapTarget(idx: number, total: number, rand: () => number): [number, number] {
   const halfW = 0.162;
@@ -370,7 +370,7 @@ export function createParticlesScene(): SceneModule {
       cursor++;
     }
 
-    // Role 2: CSS Box-Model Snap Particles (braided in flow during Era 14, snap crisp on 14->15!)
+    // Role 2: CSS Box-Model Snap Particles (braided in flow during Era 19, snap crisp on 19->20!)
     for (let i = 0; i < snapCount; i++) {
       const sx = (rand() * 2 - 1) * 1.18;
       const lane = i % 6;
@@ -561,7 +561,7 @@ export function createParticlesScene(): SceneModule {
     pointsObj.renderOrder = 3;
     glScene.add(pointsObj);
 
-    // 3. Crisp Transparent 2D Overlay Quad (Ghost ethereal eyes, luminous hand arc, Era 14 stamp card)
+    // 3. Crisp Transparent 2D Overlay Quad (Ghost ethereal eyes, luminous hand arc, Era 19 stamp card)
     overlayMat = new THREE.ShaderMaterial({
       vertexShader: OVERLAY_VERTEX_SHADER,
       fragmentShader: OVERLAY_FRAGMENT_SHADER,
@@ -583,7 +583,7 @@ export function createParticlesScene(): SceneModule {
 
     /**
      * Renders ONLY the crisp transparent overlay elements (ethereal glowing eyes for the borderless
-     * particle ghost, Bar-2 hand-wave swirl halo, and Era 14 stamp card) so the GPU Curl-Noise
+     * particle ghost, Bar-2 hand-wave swirl halo, and Era 19 stamp card) so the GPU Curl-Noise
      * particle flow field shines uninterrupted underneath.
      */
     render(renderCtx: SceneRenderContext, ghost: GhostState) {
@@ -655,7 +655,7 @@ export function createParticlesScene(): SceneModule {
         }
         ctx.restore();
 
-        // During 14->15 freeze-snap, display faint crisp cyan vector reticle locking onto the snapped box!
+        // During 19->20 freeze-snap, display faint crisp cyan vector reticle locking onto the snapped box!
         if (choreo.freezeSnap > 0.25) {
           const snapA = (choreo.freezeSnap - 0.25) / 0.75;
           const bx = -r * 1.06;

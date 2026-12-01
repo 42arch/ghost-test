@@ -78,7 +78,7 @@ export function createInitialPixelGameState(): PixelGameInteractionState {
 }
 
 /**
- * Computes exact screen-space hitboxes matching `10b-pixel-game.ts` layer-1 geometry.
+ * Computes exact screen-space hitboxes matching `14-pixel-game.ts` layer-1 geometry.
  */
 export function computePixelGameHitLayout(
   w: number,

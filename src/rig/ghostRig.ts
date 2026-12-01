@@ -47,7 +47,7 @@ export interface GhostState {
   lookY: number;
   /** 0 = open, 1 = fully closed blink */
   blink: number;
-  /** Left/right wink override for Era 15 & Outro */
+  /** Left/right wink override for Era 20 & Outro */
   winkRight: number;
   expression: GhostExpression;
   /** 0..1 Bar-2 highlight interaction intensity */
@@ -69,7 +69,7 @@ export interface GhostState {
 /**
  * Computes strictly monotonic, C1-smooth worldX for the hero ghost.
  * - During Intro (0..5s): glides gently from off-frame/corner toward border 0, hitting x = 0.0 at t = 5.0s.
- * - During each 6s Era k (0..14):
+ * - During each 6s Era k (0..20):
  *   - Bar 1 (0..2s): enters from x = k to x = k + 0.44
  *   - Bar 2 (2..4s): hovers & interacts slowly from k + 0.44 to k + 0.54
  *   - Bar 3 (4..6s): glides happily from k + 0.54 to x = k + 1.0 (crossing right at t = 5 + (k+1)*6!)
@@ -98,7 +98,7 @@ export function computeGhostWorldX(t: number): number {
     const u = (localT - 2.0) / 2.0;
     localX = lerp(0.44, 0.54, smoothstep(0, 1, u));
   } else {
-    // Bar 3: glide happily toward next border (or stay near center-right in Era 15 before Outro pullout)
+    // Bar 3: glide happily toward next border (or stay near center-right in final Era 21 before Outro pullout)
     const u = smoothstep(4.0, 6.0, localT);
     localX = k === ERAS.length - 1 ? lerp(0.54, 0.62, u) : lerp(0.54, 1.0, u);
   }
@@ -116,7 +116,7 @@ export function getGhostState(time: number, precomputedTimeline?: TimelineEvalua
   const tl = precomputedTimeline ?? evaluateTimeline(time);
   const t = tl.clampedTime;
 
-  // Apply 12fps quantization to internal ghost micro-motion (float, hem, hands) ONLY inside Era 5 & Era 8
+  // Apply 12fps quantization to internal ghost micro-motion (float, hem, hands) ONLY inside 12fps eras (Era 7, 10 & 16)
   // while keeping corridor translation smooth when crossing borders!
   const eraFps = tl.segment.kind === 'era' && !tl.crossing.active ? tl.segment.era?.fpsCap ?? null : null;
   const motionTime = eraFps ? quantizeTime(t, eraFps) : t;

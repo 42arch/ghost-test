@@ -1,20 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 小幽灵的跨时代串门记
 
-# Run and deploy your AI Studio app
+一本会动的跨媒介视觉手账：纯前端 WebGL2 + Canvas2D + Web Audio 程序化动画，跟随小幽灵沿着时代长廊漫游 21 个视觉媒介时代。
 
-This contains everything you need to run your app locally.
+## 本地开发
 
-View your app in AI Studio: https://ai.studio/apps/007323d7-2233-4d39-b72b-d587482b0f41
+```bash
+bun install
+bun run dev
+```
 
-## Run Locally
+## 测试与检查
 
-**Prerequisites:**  Node.js
+```bash
+bun run lint
+bun run test
+```
 
+## 构建与部署（Cloudflare Pages）
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **构建命令**：`bun run build`（或 `npm run build`）
+- **构建输出目录**：`dist`

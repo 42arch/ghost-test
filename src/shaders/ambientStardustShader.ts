@@ -1,5 +1,5 @@
 /**
- * Era 16 Deep-Space Ambient Floating Stardust Shaders.
+ * Era 19 Deep-Space Ambient Floating Stardust Shaders.
  * Renders a restrained layer of fine floating stardust motes drifting slowly and
  * organically outward toward the screen edges across multiple depth strata.
  */
@@ -120,7 +120,7 @@ export const AMBIENT_STARDUST_FRAGMENT_SHADER = /* glsl */ `
     float mist = exp(-d * 4.5) * 0.22 * vDepth;
     float shape = core + halo + mist;
 
-    // Restrained nocturnal stardust palette matching Era 16 cosmos
+    // Restrained nocturnal stardust palette matching Era 19 cosmos
     vec3 deepSapphire = vec3(0.56, 0.74, 0.98);
     vec3 glacialAqua = vec3(0.52, 0.86, 0.98);
     vec3 twilightLavender = vec3(0.72, 0.66, 0.98);

@@ -9,11 +9,11 @@ export interface GhostDrawOptions {
   detailScale?: number;
   /** Scene local time for subtle shimmer/stitch/glow animations */
   time: number;
-  /** Optional 0..1 sine-wave horizontal CRT deflection warp (for Era 10 oscilloscope) */
+  /** Optional 0..1 sine-wave horizontal CRT deflection warp (for Era 12 oscilloscope) */
   waveWarp?: number;
-  /** Optional 0..1 Lissajous harmonic lock morph amount (for Era 10 oscilloscope) */
+  /** Optional 0..1 Lissajous harmonic lock morph amount (for Era 12 oscilloscope) */
   lissajousAura?: number;
-  /** Optional 0..1 wave-tuning probe hand reach amount (for Era 10 oscilloscope) */
+  /** Optional 0..1 wave-tuning probe hand reach amount (for Era 12 oscilloscope) */
   tweakWave?: number;
   /** Optional 0..1 Egyptian mural bent-arm pose override (hides default floating nub hands) */
   egyptPose?: number;

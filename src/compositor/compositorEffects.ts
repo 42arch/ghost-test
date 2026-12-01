@@ -3,8 +3,8 @@ import { ERAS } from '../timeline/eras';
 /**
  * Per-panel post-processing shader effect identifier passed to WebGLCompositor:
  * - 0: None (clean passthrough)
- * - 1: Era 08 (panel index 7) — analog film grain flicker, stochastic dust specks & exposure breathing
- * - 2: Era 09 (panel index 8) — dynamic anisotropic neon halo bloom, scanlines & phosphor sweep
+ * - 1: Era 11 Halftone (panel index 10) — analog film grain flicker, stochastic dust specks & exposure breathing
+ * - 2: Era 13 Neon (panel index 12) — dynamic anisotropic neon halo bloom, scanlines & phosphor sweep
  */
 export type CompositorPostEffectKind = 0 | 1 | 2;
 

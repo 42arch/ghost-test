@@ -8,7 +8,7 @@ import {
   evaluateStainedGlassChoreography,
 } from './stage2Choreography';
 
-test('Era 02 Stained Glass tilts crystal prism onto knight, triggers squint & shield raise in Bar 2, and recovers in Bar 3', () => {
+test('Era 04 Stained Glass tilts crystal prism onto knight, triggers squint & shield raise in Bar 2, and recovers in Bar 3', () => {
   const bar1 = evaluateStainedGlassChoreography(0.8);
   const bar2 = evaluateStainedGlassChoreography(3.1);
   const tease = evaluateStainedGlassChoreography(3.55);
@@ -30,7 +30,7 @@ test('Era 02 Stained Glass tilts crystal prism onto knight, triggers squint & sh
   assert.equal(bar3.shieldRaise, 0);
 });
 
-test('Era 08 Rubber-Hose presses lampshade in Bar 2, springs back, and bows politely in Bar 3', () => {
+test('Era 10 Rubber-Hose presses lampshade in Bar 2, springs back, and bows politely in Bar 3', () => {
   const bar1 = evaluateRubberHoseChoreography(0.4);
   const pressPeak = evaluateRubberHoseChoreography(2.9);
   const bowPeak = evaluateRubberHoseChoreography(4.3);
@@ -41,7 +41,7 @@ test('Era 08 Rubber-Hose presses lampshade in Bar 2, springs back, and bows poli
   assert.ok(bowPeak.politeBow > 0.8);
 });
 
-test('Era 14 Particle Field perturbs along entry path, gathers into dense nebula on hover, shifts density on move, and snaps at 14->15', () => {
+test('Era 19 Particle Field perturbs along entry path, gathers into dense nebula on hover, shifts density on move, and snaps at 19->20', () => {
   const particlesIdx = ERAS.findIndex((e) => e.slug === 'particles');
   const particlesStart = INTRO_DURATION + particlesIdx * ERA_DURATION;
   const particlesExit = particlesStart + ERA_DURATION;
@@ -61,7 +61,7 @@ test('Era 14 Particle Field perturbs along entry path, gathers into dense nebula
   assert.equal(snapPeak.flowSpeed, 0);
 });
 
-test('Era 15 DevTools stretches ghost tall when grabbing resize handle, springs back, and winks at viewer', () => {
+test('Era 20 DevTools stretches ghost tall when grabbing resize handle, springs back, and winks at viewer', () => {
   const enter = evaluateDevToolsChoreography(0.5, 0);
   const stretch = evaluateDevToolsChoreography(2.95, 0);
   const wink = evaluateDevToolsChoreography(4.15, 0);

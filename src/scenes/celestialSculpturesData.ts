@@ -1,6 +1,6 @@
 /**
  * Pure deterministic parametric sculpture evaluator & particle sampler
- * for Era 16's Hero Sky-Manta (Role 5).
+ * for Era 19's Hero Sky-Manta (Role 5).
  */
 
 export interface MantaWingBounds {

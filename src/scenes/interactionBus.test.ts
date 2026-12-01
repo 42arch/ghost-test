@@ -133,7 +133,7 @@ test('interactionBus marks all 17 eras interactive and routes Batch 3 flows clea
   assert.ok(htClick.nextHub.halftone.taxiHonkAtMs !== null);
   hub = htClick.nextHub;
 
-  // Era 11 Neon: click CAFE signboard switches circuit mode + wet asphalt ripple
+  // Era 13 Neon: click CAFE signboard switches circuit mode + wet asphalt ripple
   const neonIdx = ERAS.findIndex((e) => e.slug === 'neon');
   const neonTl = evaluateTimeline(INTRO_DURATION + neonIdx * ERA_DURATION + 2.5);
   const neonSign = handleHubClick(hub, 0.71, 0.35, 1440, 900, neonTl, 4000);

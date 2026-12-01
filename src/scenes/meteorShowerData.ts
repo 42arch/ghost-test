@@ -1,5 +1,5 @@
 /**
- * Pure deterministic data & parallax math for the Era 16 Meteor Shower particle system.
+ * Pure deterministic data & parallax math for the Era 19 Meteor Shower particle system.
  * Generates multi-depth meteor streams radiating from an upper-right celestial radiant
  * and packs per-particle GPU attributes for a dedicated Three.js Points layer.
  */

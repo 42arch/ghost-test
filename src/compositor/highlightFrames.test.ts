@@ -9,7 +9,7 @@ import {
   HIGHLIGHT_TIMESTAMPS,
 } from './highlightFrames';
 
-test('all 16 highlight timestamps land inside Bar 2 without an active border split', () => {
+test('all 21 highlight timestamps land inside Bar 2 without an active border split', () => {
   assert.equal(HIGHLIGHT_TIMESTAMPS.length, ERAS.length);
 
   for (let i = 0; i < ERAS.length; i++) {

@@ -1,8 +1,8 @@
 /**
- * Era 14: Generative Curl-Noise GPU Particle Flow Field Shaders.
+ * Era 19: Generative Curl-Noise GPU Particle Flow Field Shaders.
  * Renders tens of thousands of GPU-advected SDF soft-glowing particles using analytical 2D Curl Noise,
  * full-bleed silky luminous flow curtains that part gracefully around a calm ghost sanctuary via
- * analytical 2D potential-flow deflection, dynamic movement density tides, and the 14->15 CSS Box-Model snap.
+ * analytical 2D potential-flow deflection, dynamic movement density tides, and the 19->20 CSS Box-Model snap.
  */
 
 export const PARTICLE_FIELD_VERTEX_SHADER = /* glsl */ `
@@ -12,7 +12,7 @@ export const PARTICLE_FIELD_VERTEX_SHADER = /* glsl */ `
   attribute vec2 aNebulaSeed;  // Full-bleed silk flow-curtain parametric seed (uFlow, baseLaneY)
   attribute float aRibbon;     // 0.06..0.20 = deep ambient stardust, 0.52..1.0 = luminous silk ribbon core
   attribute vec2 aLife;        // Per-particle lifecycle (x = phaseOffset 0..1, y = lifeSpeed Hz)
-  attribute vec2 aSnapTarget;  // (targetX, targetY) on crisp CSS box-model border for 14->15 transition
+  attribute vec2 aSnapTarget;  // (targetX, targetY) on crisp CSS box-model border for 19->20 transition
   attribute float aPhase;      // Per-particle random phase 0..1
   attribute float aRole;       // 0 = stream/silk flow, 1 = ghost mist, 2 = CSS box snap, 3 = ringed planet, 4 = jellyfish, 5 = sky-manta, 6 = nova stars
   attribute float aSize;       // Randomized base size (power-law distribution)
@@ -26,7 +26,7 @@ export const PARTICLE_FIELD_VERTEX_SHADER = /* glsl */ `
   uniform float uNebulaGather; // 0..1 harmonic alignment from scattered dust into sweeping silk flow curtains
   uniform float uNebulaDensity;// 0.58..1.36 dynamic density tide (silky condensed on hover, shifting on move)
   uniform float uVortex;       // 0..1 Bar-2 harmonic resonance intensity
-  uniform float uFreezeSnap;   // 0..1 Special 14->15 freeze & snap into CSS box lines
+  uniform float uFreezeSnap;   // 0..1 Special 19->20 freeze & snap into CSS box lines
   uniform float uPixelRatio;
   uniform vec2 uPointerNdc;      // Interactive user pointer in NDC [-1, 1]
   uniform float uPointerStrength;// 0 when inactive, ~0.72 hover, ~1.25 held
@@ -519,7 +519,7 @@ export const PARTICLE_FIELD_FRAGMENT_SHADER = /* glsl */ `
     float outerBloom = exp(-max(sdf, 0.0) * 6.8) * 0.28;
     float sdfGlow = core * 0.58 + innerHalo + outerBloom;
 
-    // Crisp CSS Box-Model square SDF for the 14->15 snap transition
+    // Crisp CSS Box-Model square SDF for the 19->20 snap transition
     float isBoxSnap = (vRole > 1.5 && vRole < 2.5) ? 1.0 : 0.0;
     float boxSdf = sdBox(p, vec2(0.24));
     float crispBox = smoothstep(0.055, -0.045, boxSdf);
@@ -630,7 +630,7 @@ export const PARTICLE_BACKDROP_FRAGMENT_SHADER = /* glsl */ `
     vec2 dGhost = (ndc - uGhostNdc) * vec2(uAspect, 1.0);
     float gDist = length(dGhost);
 
-    // Deep velvet midnight cosmos transitioning subtly toward DevTools dark slate on 14->15 snap
+    // Deep velvet midnight cosmos transitioning subtly toward DevTools dark slate on 19->20 snap
     vec3 cosmosDeep = vec3(0.020, 0.028, 0.064);
     vec3 cosmosMid = vec3(0.044, 0.072, 0.150);
     vec3 devSlate = vec3(0.095, 0.112, 0.145);

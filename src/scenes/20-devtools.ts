@@ -257,7 +257,7 @@ export function createDevtoolsScene(): SceneModule {
       drawViewportRulers(ctx, w, h, viewportRight);
       ctx.restore();
 
-      // 3. Subtle arrival vector-snap glow pulse completing the 14->15 particle-to-CSS transition
+      // 3. Subtle arrival vector-snap glow pulse completing the 19->20 particle-to-CSS transition
       if (choreo.snapArrivalPulse > 0.02) {
         ctx.save();
         const pulse = ctx.createRadialGradient(

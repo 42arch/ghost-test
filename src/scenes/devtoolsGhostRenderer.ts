@@ -15,7 +15,7 @@ import {
  * - Interactive bottom-right resize handle grabbed by the ghost's mini hand
  * - Breaking-the-4th-wall wink straight at the viewer after springing back
  *
- * Shared between the Era 20 WebGL2 canvas (`15-devtools.ts`) and the foreground
+ * Shared between the Era 20 WebGL2 canvas (`20-devtools.ts`) and the foreground
  * pass on `DevToolsOverlay` so the ghost floats cleanly over the right-side code panel
  * without ever being occluded by it.
  */

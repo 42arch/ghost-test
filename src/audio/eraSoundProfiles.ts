@@ -155,8 +155,8 @@ export function midiToFreq(midi: number): number {
 }
 
 /**
- * Distinct procedural sound & music profiles for all 19 segments
- * (Intro + 17 Eras + Outro), locked to the 120 BPM master beat grid.
+ * Distinct procedural sound & music profiles for all 23 segments
+ * (Intro + 21 Eras + Outro), locked to the 120 BPM master beat grid.
  */
 export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
   intro: {
@@ -300,8 +300,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '03-stained-glass': {
-    segmentId: '03-stained-glass',
+  '04-stained-glass': {
+    segmentId: '04-stained-glass',
     signature: 'gothic-cathedral-organ',
     voiceType: 'organ-bell',
     ambientKind: 'cathedral-drone',
@@ -321,8 +321,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'glass-prism', intensity: 0.9 }],
   },
 
-  '04-embroidery': {
-    segmentId: '04-embroidery',
+  '05-embroidery': {
+    segmentId: '05-embroidery',
     signature: 'suzhou-guzheng',
     voiceType: 'guzheng',
     ambientKind: 'silk-breeze',
@@ -359,8 +359,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.6, sfx: 'silk-gliss', intensity: 0.85 }],
   },
 
-  '07-renaissance-parchment': {
-    segmentId: '07-renaissance-parchment',
+  '06-renaissance-parchment': {
+    segmentId: '06-renaissance-parchment',
     signature: 'renaissance-harpsichord',
     voiceType: 'harpsichord',
     ambientKind: 'studio-vellum',
@@ -400,8 +400,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '05-zoetrope': {
-    segmentId: '05-zoetrope',
+  '07-zoetrope': {
+    segmentId: '07-zoetrope',
     signature: 'victorian-musicbox',
     voiceType: 'musicbox',
     ambientKind: 'clockwork-tick',
@@ -438,8 +438,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.6, sfx: 'gear-spin', intensity: 0.85 }],
   },
 
-  '06-cyanotype': {
-    segmentId: '06-cyanotype',
+  '08-cyanotype': {
+    segmentId: '08-cyanotype',
     signature: 'blueprint-drafting',
     voiceType: 'blueprint-ping',
     ambientKind: 'drafting-hum',
@@ -476,8 +476,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'compass-ping', intensity: 0.8 }],
   },
 
-  '07-bauhaus': {
-    segmentId: '07-bauhaus',
+  '09-bauhaus': {
+    segmentId: '09-bauhaus',
     signature: 'bauhaus-marimba',
     voiceType: 'marimba',
     ambientKind: 'studio-air',
@@ -517,8 +517,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '08-rubberhose': {
-    segmentId: '08-rubberhose',
+  '10-rubberhose': {
+    segmentId: '10-rubberhose',
     signature: 'ragtime-rubberhose',
     voiceType: 'ragtime',
     ambientKind: 'vinyl-crackle',
@@ -555,8 +555,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.6, sfx: 'cartoon-boing', intensity: 0.95 }],
   },
 
-  '09-halftone': {
-    segmentId: '09-halftone',
+  '11-halftone': {
+    segmentId: '11-halftone',
     signature: 'halftone-spy-jazz',
     voiceType: 'spy-jazz',
     ambientKind: 'print-press',
@@ -593,8 +593,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'comic-pop', intensity: 0.95 }],
   },
 
-  '10-oscilloscope': {
-    segmentId: '10-oscilloscope',
+  '12-oscilloscope': {
+    segmentId: '12-oscilloscope',
     signature: 'oscilloscope-fm',
     voiceType: 'oscilloscope-fm',
     ambientKind: 'crt-sine',
@@ -631,8 +631,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'vector-sweep', intensity: 0.85 }],
   },
 
-  '11-neon': {
-    segmentId: '11-neon',
+  '13-neon': {
+    segmentId: '13-neon',
     signature: 'midnight-synthwave',
     voiceType: 'synthwave',
     ambientKind: 'neon-buzz',
@@ -664,8 +664,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '12-pixel-game': {
-    segmentId: '12-pixel-game',
+  '14-pixel-game': {
+    segmentId: '14-pixel-game',
     signature: 'nes-chiptune',
     voiceType: 'chiptune',
     ambientKind: 'chip-quiet',
@@ -696,8 +696,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'pixel-coin', intensity: 1.0 }],
   },
 
-  '13-lowpoly': {
-    segmentId: '13-lowpoly',
+  '15-lowpoly': {
+    segmentId: '15-lowpoly',
     signature: 'sgi-lowpoly-fm',
     voiceType: 'fm-crystal',
     ambientKind: 'server-hum',
@@ -734,8 +734,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.6, sfx: 'poly-steam', intensity: 0.85 }],
   },
 
-  '13b-claymation': {
-    segmentId: '13b-claymation',
+  '16-claymation': {
+    segmentId: '16-claymation',
     signature: 'aardman-stopmotion-pizz',
     voiceType: 'claymation-pizz',
     ambientKind: 'studio-tungsten',
@@ -775,8 +775,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '14-y2k-os': {
-    segmentId: '14-y2k-os',
+  '17-y2k-os': {
+    segmentId: '17-y2k-os',
     signature: 'y2k-glass-chime',
     voiceType: 'y2k-chime',
     ambientKind: 'os-pad',
@@ -816,8 +816,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '15-papercut': {
-    segmentId: '15-papercut',
+  '18-papercut': {
+    segmentId: '18-papercut',
     signature: 'papercut-kalimba',
     voiceType: 'kalimba',
     ambientKind: 'paper-whisper',
@@ -854,8 +854,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.6, sfx: 'paper-flutter', intensity: 0.85 }],
   },
 
-  '16a-tiktok': {
-    segmentId: '16a-tiktok',
+  '21-tiktok': {
+    segmentId: '21-tiktok',
     signature: 'tiktok-future-pluck',
     voiceType: 'tiktok-synth',
     ambientKind: 'phone-speaker',
@@ -929,8 +929,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     ],
   },
 
-  '16-particles': {
-    segmentId: '16-particles',
+  '19-particles': {
+    segmentId: '19-particles',
     signature: 'cosmic-granular',
     voiceType: 'cosmic-shimmer',
     ambientKind: 'deep-space',
@@ -950,8 +950,8 @@ export const ERA_SOUND_PROFILES: Readonly<Record<string, EraSoundProfile>> = {
     gagCues: [{ localTime: 2.5, sfx: 'star-bloom', intensity: 0.9 }],
   },
 
-  '17-devtools': {
-    segmentId: '17-devtools',
+  '20-devtools': {
+    segmentId: '20-devtools',
     signature: 'devtools-ui-synth',
     voiceType: 'devtools-tick',
     ambientKind: 'cpu-pulse',

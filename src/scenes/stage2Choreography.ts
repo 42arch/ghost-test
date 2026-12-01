@@ -29,7 +29,7 @@ export interface StainedGlassChoreography {
 }
 
 /**
- * Pure deterministic choreography for Era 02 (Gothic Stained Glass, 6.0s local time):
+ * Pure deterministic choreography for Era 04 (Gothic Stained Glass, 6.0s local time):
  * - Bar 1 (0.0..1.95s): Golden sunbeam streams from rose window through hanging crystal prism onto floor; knight stands solemnly.
  * - Bar 2a (1.95..3.15s): Ghost grips & tilts the hanging prism; rainbow bends onto knight's visor; knight squints & raises shield.
  * - Bar 2b (3.15..4.05s): Ghost cheekily wiggles the prism an extra notch, skipping prismatic sparks right over the shield rim.
@@ -127,7 +127,7 @@ export interface RubberHoseChoreography {
 }
 
 /**
- * Pure deterministic choreography for Era 08 (1930s Rubber-Hose Animation, quantized 12fps local time).
+ * Pure deterministic choreography for Era 10 (1930s Rubber-Hose Animation, quantized 12fps local time).
  */
 export function evaluateRubberHoseChoreography(quantizedLocalTime: number): RubberHoseChoreography {
   const lt = clamp(quantizedLocalTime, 0, 6.0);
@@ -181,20 +181,20 @@ export interface ParticleFieldChoreography {
   /** Continuous harmonic drift phase */
   swirlPhase: number;
   /**
-   * 0..1 Special 14->15 Qualitative Transition!
+   * 0..1 Special 19->20 Qualitative Transition!
    * Freezes flowing particles on the crossing beat and snaps them into crisp CSS box-model lines.
    */
   freezeSnap: number;
-  /** 0..1 time slowdown factor (1 = flowing freely, 0 = frozen on 14->15 snap) */
+  /** 0..1 time slowdown factor (1 = flowing freely, 0 = frozen on 19->20 snap) */
   flowSpeed: number;
 }
 
 /**
- * Pure deterministic choreography for Era 14 (GPU SDF Particle Field):
+ * Pure deterministic choreography for Era 19 (GPU SDF Particle Field):
  * - Bar 1 (0.0..1.75s): Ghost glides through an airy curl-noise stardust field, leaving a silky aerodynamic wake.
  * - Bar 2 (1.75..3.85s): As ghost pauses in center, ambient turbulence harmonizes into full-bleed luminous silk flow ribbons parting gracefully around a calm ghost sanctuary.
  * - Bar 3 (3.75..5.15s): As ghost glides rightward, flow density dynamically compresses ahead into a shimmering crest and dilutes into an airy stardust wake behind.
- * - Crossing (88.15..89.0s): Special 14->15 freeze-and-snap transition into cyan CSS box lines.
+ * - Crossing (118.15..119.0s): Special 19->20 freeze-and-snap transition into cyan CSS box lines.
  */
 export function evaluateParticleFieldChoreography(
   localTime: number,
@@ -224,7 +224,7 @@ export function evaluateParticleFieldChoreography(
   const vortexStrength = clamp(vIn * vOut, 0, 1);
   const swirlPhase = lt * 1.15 + nebulaGather * 1.35;
 
-  // Special Particles -> DevTools Qualitative Transition around crossing border (t = 83.0s for 14 eras)
+  // Special Particles -> DevTools Qualitative Transition around crossing border (t = 119.0s)
   const particlesIdx = ERAS.findIndex((e) => e.slug === 'particles');
   const particlesExitTime = INTRO_DURATION + (particlesIdx + 1) * ERA_DURATION;
   const freezeSnap = smootherstep(particlesExitTime - 0.85, particlesExitTime - 0.04, globalTime);
@@ -257,12 +257,12 @@ export interface DevToolsChoreography {
   audienceWink: number;
   /** 0..1 resize handle highlight */
   handleHighlight: number;
-  /** 0..1 entrance vector-snap flash from Era 14->15 transition */
+  /** 0..1 entrance vector-snap flash from Era 19->20 transition */
   snapArrivalPulse: number;
 }
 
 /**
- * Pure deterministic choreography for Era 15 (Live Browser Inspector, breaking the 4th wall).
+ * Pure deterministic choreography for Era 20 (Live Browser Inspector, breaking the 4th wall).
  */
 export function evaluateDevToolsChoreography(
   localTime: number,
@@ -270,7 +270,7 @@ export function evaluateDevToolsChoreography(
 ): DevToolsChoreography {
   const lt = clamp(localTime, 0, 6.0);
 
-  // 0..0.65s: crisp vector-snap arrival glow completing the 14->15 transition
+  // 0..0.65s: crisp vector-snap arrival glow completing the 19->20 transition
   const snapArrivalPulse = 1 - smoothstep(0.0, 0.65, lt);
 
   // Bar 2 (2.0..3.35s): Ghost grabs bottom-right resize handle and stretches itself taller!

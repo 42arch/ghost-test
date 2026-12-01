@@ -1,5 +1,5 @@
 /**
- * Era 16 Dedicated Meteor Shower Particle System Shaders.
+ * Era 19 Dedicated Meteor Shower Particle System Shaders.
  * Renders multi-depth ballistic meteors radiating diagonally across the starry night sky
  * with blazing bolide heads, razor-tapered ionization streaks, and sparkling ablative ember wakes.
  */
@@ -189,7 +189,7 @@ export const METEOR_SHOWER_FRAGMENT_SHADER = /* glsl */ `
     float bloom = exp(-max(sdf, 0.0) * 5.8) * 0.34;
     float shape = core * 0.68 + halo + bloom;
 
-    // Nocturnal cosmic palette harmonizing with Era 16 (blazing pearl head -> cyan-blue ionization -> violet/gold wake)
+    // Nocturnal cosmic palette harmonizing with Era 19 (blazing pearl head -> cyan-blue ionization -> violet/gold wake)
     vec3 incandescentPearl = vec3(0.96, 0.99, 1.0);
     vec3 glacialCyan = vec3(0.38, 0.84, 1.0);
     vec3 sapphireIris = vec3(0.58, 0.52, 0.98);

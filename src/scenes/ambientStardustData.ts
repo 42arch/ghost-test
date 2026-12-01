@@ -1,5 +1,5 @@
 /**
- * Pure deterministic generator & drift evaluator for Era 16's sparse deep-space
+ * Pure deterministic generator & drift evaluator for Era 19's sparse deep-space
  * floating ambient stardust particle system (slow, disordered outward drift toward screen edges).
  */
 

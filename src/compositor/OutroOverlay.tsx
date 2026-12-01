@@ -79,9 +79,9 @@ export function OutroOverlay({ timeline, thumbnails, onJumpToEra }: OutroOverlay
   // 2) Zoom smoothly into the blank souvenir postcard cell (#22) on the right page
   const zoomTarget = computeOutroZoomTarget(blankSide, blankSlotOnPage);
   const pullScale = lerp(1.1, 1.0, outro.pullOut);
-  const finalScale = lerp(pullScale, zoomTarget.targetScale, outro.zoomTo16);
-  const translateX = lerp(0, zoomTarget.translateX, outro.zoomTo16);
-  const translateY = lerp(0, zoomTarget.translateY, outro.zoomTo16);
+  const finalScale = lerp(pullScale, zoomTarget.targetScale, outro.zoomToSouvenir);
+  const translateX = lerp(0, zoomTarget.translateX, outro.zoomToSouvenir);
+  const translateY = lerp(0, zoomTarget.translateY, outro.zoomToSouvenir);
 
   // Final-beat ghost peek & dash motion inside blank postcard
   const gp = outro.ghostPeekProgress;

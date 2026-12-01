@@ -1,7 +1,7 @@
 import { ERA_DURATION, ERAS, INTRO_DURATION } from '../timeline/eras';
 
 /**
- * Curated Bar-2 gag peak timestamps (in global film seconds) for each of the 16 eras.
+ * Curated Bar-2 gag peak timestamps (in global film seconds) for each of the 21 eras.
  * Each timestamp sits inside Bar 2 ([eraStart + 2.0, eraStart + 4.0]) where cameraX
  * rests squarely on the era center (no border split) and the medium-specific gag peaks.
  */

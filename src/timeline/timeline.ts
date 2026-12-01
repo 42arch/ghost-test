@@ -18,7 +18,7 @@ export const CROSSING_HALF_WINDOW = 0.85; // seconds on either side of border cr
 
 export interface CrossingState {
   active: boolean;
-  /** Border index: 0 = Intro->Era1, 1 = Era1->Era2, ..., 15 = Era15->Era16, 16 = Era16->Outro */
+  /** Border index: 0 = Intro->Era1, 1 = Era1->Era2, ..., 20 = Era20->Era21 */
   borderIndex: number;
   borderWorldX: number;
   /** Screen X (0..1) where the physical border line currently sits */
@@ -31,9 +31,9 @@ export interface CrossingState {
   sparkIntensity: number;
   /** Material of the dividing frame */
   borderMaterial: BorderMaterialKind;
-  /** Left panel index (-1 = Intro, 0..15 = Era 1..16) */
+  /** Left panel index (-1 = Intro, 0..20 = Era 1..21) */
   leftPanelIndex: number;
-  /** Right panel index (0..15 = Era 1..16, 16 = Outro) */
+  /** Right panel index (0..20 = Era 1..21) */
   rightPanelIndex: number;
   specialTransition: SpecialTransitionKind;
 }
@@ -42,19 +42,19 @@ export interface OutroChoreographyState {
   active: boolean;
   /** 0..1 across entire 10s Outro */
   progress: number;
-  /** 0..1 pull-out from Era 16 into full 6x3 album */
+  /** 0..1 pull-out from Era 21 into full two-page (3×4 per page) album */
   pullOut: number;
-  /** 0..1 zoom focus into blank souvenir postcard #17 */
-  zoomTo16: number;
+  /** 0..1 zoom focus into blank souvenir postcard #22 */
+  zoomToSouvenir: number;
   /** 0..1 shutter flash burst intensity on strong beats */
   flashIntensity: number;
   /** 1..3 which shutter click has fired */
   flashCount: number;
-  /** Subtitle 1 opacity ("到此为止，它已经悄悄逛完了 16 个时代。") */
+  /** Subtitle 1 opacity ("到此为止，它已经悄悄逛完了 21 个时代。") */
   subtitle1Opacity: number;
   /** Subtitle 2 opacity ("至于下一站去哪，小幽灵本人拒绝剧透。") */
   subtitle2Opacity: number;
-  /** 0..1 final-beat peek + wave + dash across blank postcard #17 */
+  /** 0..1 final-beat peek + wave + dash across blank postcard #22 */
   ghostPeekProgress: number;
   /** 0..1 pale-blue ghost silhouette postmark reveal */
   postmarkOpacity: number;
@@ -90,7 +90,7 @@ export interface TimelineEvaluation {
   rightPanelIndex: number;
   /** Screen X (0..1) of the seam separating leftPanelIndex and rightPanelIndex */
   seamScreenX: number;
-  /** Quantized time for 12fps eras (Era 4 & Era 7), continuous otherwise */
+  /** Quantized time for 12fps eras (Era 7 Zoetrope, Era 10 Rubber-Hose, Era 16 Claymation), continuous otherwise */
   quantizedEraLocalTime: number;
   /** Intro overlay opacity (1 during Intro, fades cleanly as clay frame sweeps across) */
   introVisibility: number;
@@ -155,14 +155,14 @@ export function getSegmentAtTime(t: number): SegmentMetadata {
 /**
  * Computes the continuous, C1-smooth camera center X across the entire corridor:
  * - Intro center sits at x = -0.5.
- * - Era k (0..14) center sits at x = k + 0.5.
+ * - Era k (0..20) center sits at x = k + 0.5.
  * - At every crossing instant t_border = 5 + k*6, cameraX passes cleanly through x = k,
  *   putting the physical border seam at screen center (0.5) right on the strong beat!
  * - During Bar 2 of each era, camera rests steadily at k + 0.5 for clear gag staging.
  */
 export function computeCameraX(t: number): number {
   const clamped = clamp(t, 0, TOTAL_DURATION);
-  const corridorEnd = INTRO_DURATION + ERAS.length * ERA_DURATION; // 101.0s
+  const corridorEnd = INTRO_DURATION + ERAS.length * ERA_DURATION; // 131.0s
 
   // Border 0 is at t = 5.0 (x = 0.0). Camera pans from -0.5 to 0.0 over [4.0, 5.0].
   if (clamped < INTRO_DURATION - 1.0) {
@@ -190,7 +190,7 @@ export function computeCameraX(t: number): number {
   if (localT <= 5.0) {
     return k + 0.5;
   }
-  // Final 1.0s of era (5.0..6.0): pan from k + 0.5 -> k + 1.0 (except Era 16 exits to Outro)
+  // Final 1.0s of era (5.0..6.0): pan from k + 0.5 -> k + 1.0 (except final Era 21 exits to Outro)
   if (k === ERAS.length - 1) {
     return k + 0.5;
   }
@@ -199,13 +199,13 @@ export function computeCameraX(t: number): number {
 }
 
 function evaluateOutro(t: number): OutroChoreographyState {
-  const outroStart = INTRO_DURATION + ERAS.length * ERA_DURATION; // 101.0s
+  const outroStart = INTRO_DURATION + ERAS.length * ERA_DURATION; // 131.0s
   if (t < outroStart - 0.5) {
     return {
       active: false,
       progress: 0,
       pullOut: 0,
-      zoomTo16: 0,
+      zoomToSouvenir: 0,
       flashIntensity: 0,
       flashCount: 0,
       subtitle1Opacity: 0,
@@ -218,16 +218,16 @@ function evaluateOutro(t: number): OutroChoreographyState {
   const local = clamp(t - outroStart, 0, OUTRO_DURATION); // 0..10s
   const progress = local / OUTRO_DURATION;
 
-  // 0..1.2s: pull-out from Era 15 into open 4x4 album spread
+  // 0..1.2s: pull-out from final Era 21 into open two-page (3×4 per page) album spread
   const pullOut = smootherstep(0.0, 1.2, local);
 
-  // 0.3..2.8s: Subtitle 1 ("到此为止，它已经悄悄逛完了 15 个时代。")
+  // 0.3..2.8s: Subtitle 1 ("到此为止，它已经悄悄逛完了 21 个时代。")
   const sub1In = smoothstep(0.25, 0.75, local);
   const sub1Out = 1 - smoothstep(2.4, 2.95, local);
   const subtitle1Opacity = clamp(sub1In * sub1Out, 0, 1);
 
-  // 2.6..5.0s: Zoom smoothly into Stamp #16
-  const zoomTo16 = smootherstep(2.6, 5.0, local);
+  // 2.6..5.0s: Zoom smoothly into blank souvenir postcard #22
+  const zoomToSouvenir = smootherstep(2.6, 5.0, local);
 
   // Shutter flashes on strong beats during zoom-in: 3.5s, 4.5s, 5.5s
   const flashTimes = [3.5, 4.5, 5.5];
@@ -246,17 +246,17 @@ function evaluateOutro(t: number): OutroChoreographyState {
   // 5.8..10.0s: Subtitle 2 ("至于下一站去哪，小幽灵本人拒绝剧透。") lingers through final beat & postmark
   const subtitle2Opacity = smoothstep(5.8, 6.35, local);
 
-  // 8.5..9.7s: Final beat — ghost peeks out behind stamp #16 border, waves, dashes across
+  // 8.5..9.7s: Final beat — ghost peeks out behind souvenir postcard #22 border, waves, dashes across
   const ghostPeekProgress = clamp((local - 8.5) / 1.2, 0, 1);
 
-  // 9.25..10.0s: Pale-blue ghost silhouette postmark stamped in center of #16
+  // 9.25..10.0s: Pale-blue ghost silhouette postmark stamped in center of postcard #22
   const postmarkOpacity = smoothstep(9.2, 9.6, local);
 
   return {
     active: t >= outroStart - 0.5,
     progress,
     pullOut,
-    zoomTo16,
+    zoomToSouvenir,
     flashIntensity,
     flashCount,
     subtitle1Opacity,
@@ -286,14 +286,14 @@ export function evaluateTimeline(time: number): TimelineEvaluation {
   const cameraX = computeCameraX(clampedTime);
 
   // Determine which two adjacent panels occupy the viewport [cameraX - 0.5, cameraX + 0.5]
-  // Panel -1 = Intro [-1, 0], Panel k (0..14) = Era k+1 [k, k+1]
+  // Panel -1 = Intro [-1, 0], Panel k (0..20) = Era k+1 [k, k+1]
   const leftEdge = cameraX - 0.5;
   const leftPanelIndex = Math.max(-1, Math.min(ERAS.length - 1, Math.floor(leftEdge + 1e-6)));
   const rightPanelIndex = Math.min(ERAS.length - 1, leftPanelIndex + 1);
   const seamWorldX = leftPanelIndex + 1;
   const seamScreenX = clamp(0.5 + (seamWorldX - cameraX), 0, 1);
 
-  // Check nearest border crossing (borderIndex 0 at t=5, ..., borderIndex 14 at t=89)
+  // Check nearest border crossing (borderIndex 0 at t=5, ..., borderIndex 20 at t=125)
   let nearestBorderIndex = -1;
   let nearestDist = Infinity;
   for (let b = 0; b < ERAS.length; b++) {
@@ -360,7 +360,7 @@ export function evaluateTimeline(time: number): TimelineEvaluation {
   // Intro visibility: full during Intro, smoothly exits as camera pans into Era 01 (4.0..5.85s)
   const introVisibility = clampedTime < INTRO_DURATION + 0.9 ? 1 - smoothstep(INTRO_DURATION, INTRO_DURATION + 0.85, clampedTime) : 0;
 
-  // Outro visibility: smoothly enters around t = 94.6..95.6s
+  // Outro visibility: smoothly enters around t = 130.65..131.45s
   const outroStart = INTRO_DURATION + ERAS.length * ERA_DURATION;
   const outroVisibility = smoothstep(outroStart - 0.35, outroStart + 0.45, clampedTime);
   const outro = evaluateOutro(clampedTime);

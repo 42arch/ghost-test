@@ -73,7 +73,7 @@ test('Era 02 Clay leaves permanent recessed handprints with real-time moisture p
   assert.ok(late.scribeAnger > 0.7);
 });
 
-test('Era 03 Embroidery pulls gold thread loose with elastic tension, spring vibration, and puckering then pats it flat', () => {
+test('Era 05 Embroidery pulls gold thread loose with elastic tension, spring vibration, and puckering then pats it flat', () => {
   const calm = evaluateEmbroideryChoreography(0.9);
   const tug = evaluateEmbroideryChoreography(2.65);
   const twang = evaluateEmbroideryChoreography(3.03);
@@ -94,7 +94,7 @@ test('Era 03 Embroidery pulls gold thread loose with elastic tension, spring vib
   assert.equal(after.unraveledStitches, 0);
 });
 
-test('Era 04 Zoetrope accelerates drum angle during Bar 2 push', () => {
+test('Era 07 Zoetrope accelerates drum angle during Bar 2 push', () => {
   const pre = evaluateZoetropeChoreography(1.5);
   const push = evaluateZoetropeChoreography(2.7);
   const post = evaluateZoetropeChoreography(4.5);
@@ -104,7 +104,7 @@ test('Era 04 Zoetrope accelerates drum angle during Bar 2 push', () => {
   assert.ok(post.drumAngle > pre.drumAngle + 8.0);
 });
 
-test('Era 05 Cyanotype orbits center O with compass and straightedge to scribe a permanent 360° circle and reveals datums bottom-to-top', () => {
+test('Era 08 Cyanotype orbits center O with compass and straightedge to scribe a permanent 360° circle and reveals datums bottom-to-top', () => {
   const early = evaluateCyanotypeChoreography(0.6);
   const before = evaluateCyanotypeChoreography(1.0);
   const rising = evaluateCyanotypeChoreography(1.65);
@@ -148,7 +148,7 @@ test('Era 05 Cyanotype orbits center O with compass and straightedge to scribe a
   );
 });
 
-test('Era 06 Bauhaus catapults yellow sphere off seesaw, ricochets, catches mid-air, restores 0° balance continuously', () => {
+test('Era 09 Bauhaus catapults yellow sphere off seesaw, ricochets, catches mid-air, restores 0° balance continuously', () => {
   const knock = evaluateBauhausChoreography(1.94);
   const ricochet = evaluateBauhausChoreography(2.58);
   const highlight = evaluateBauhausChoreography(2.80);
@@ -186,7 +186,7 @@ test('Era 06 Bauhaus catapults yellow sphere off seesaw, ricochets, catches mid-
   assert.ok(maxStep < 0.14, `Expected continuous yellow sphere motion without jumps, maxStep=${maxStep}`);
 });
 
-test('Era 09 Halftone steals red exclamation mark and returns it cleanly', () => {
+test('Era 11 Halftone steals red exclamation mark and returns it cleanly', () => {
   const stolen = evaluateHalftoneChoreography(3.1);
   const returned = evaluateHalftoneChoreography(4.6);
 
@@ -195,7 +195,7 @@ test('Era 09 Halftone steals red exclamation mark and returns it cleanly', () =>
   assert.equal(returned.exclamationHeld, 0);
 });
 
-test('Era 10 Oscilloscope glides monotonically along carrier wave and resonates harmonically with Lissajous vortex', () => {
+test('Era 12 Oscilloscope glides monotonically along carrier wave and resonates harmonically with Lissajous vortex', () => {
   const calm = evaluateOscilloscopeChoreography(1.0);
   const highlight = evaluateOscilloscopeChoreography(3.15);
   const pulse = evaluateOscilloscopeChoreography(4.2);
@@ -231,7 +231,7 @@ test('Era 10 Oscilloscope glides monotonically along carrier wave and resonates 
   assert.ok(hx >= 0.35 && hx <= 0.40, `Expected highlight ghost X near CRT center (~0.37), got ${hx}`);
 });
 
-test('Era 11 Neon stabilizes coffee sign brightness after second tap and triggers neon->wireframe morph', () => {
+test('Era 13 Neon stabilizes coffee sign brightness after second tap and triggers neon->wireframe morph', () => {
   const neonIdx = ERAS.findIndex((e) => e.slug === 'neon');
   const neonExitTime = INTRO_DURATION + (neonIdx + 1) * ERA_DURATION;
   const stable = evaluateNeonChoreography(3.6, neonExitTime - 2.4);
@@ -241,7 +241,7 @@ test('Era 11 Neon stabilizes coffee sign brightness after second tap and trigger
   assert.ok(crossing.wireframeMorph > 0.85);
 });
 
-test('Era 10 8-Bit Pixel Game jumps to bump the ? block, pops a spinning coin, increments score, and startles companion', () => {
+test('Era 14 8-Bit Pixel Game jumps to bump the ? block, pops a spinning coin, increments score, and startles companion', () => {
   const walk = evaluatePixelGameChoreography(1.9);
   const bump = evaluatePixelGameChoreography(2.77);
   const coinPeak = evaluatePixelGameChoreography(3.05);
@@ -275,7 +275,7 @@ test('Era 10 8-Bit Pixel Game jumps to bump the ? block, pops a spinning coin, i
   assert.ok(settled.patrolPhase >= -1 && settled.patrolPhase <= 1);
 });
 
-test('Era 11 Lowpoly lifts Utah teapot lid and emits wireframe triangle steam in Bar 2', () => {
+test('Era 15 Lowpoly lifts Utah teapot lid and emits wireframe triangle steam in Bar 2', () => {
   const peak = evaluateLowpolyChoreography(3.2);
   const end = evaluateLowpolyChoreography(5.5);
 
@@ -284,7 +284,7 @@ test('Era 11 Lowpoly lifts Utah teapot lid and emits wireframe triangle steam in
   assert.equal(end.lidLift, 0);
 });
 
-test('Era 12 Y2K cascades up to 7 echo dialogs then dismisses after clicking OK', () => {
+test('Era 17 Y2K cascades up to 7 echo dialogs then dismisses after clicking OK', () => {
   const cascade = evaluateY2kChoreography(3.1);
   const click = evaluateY2kChoreography(3.9);
   const cleared = evaluateY2kChoreography(4.4);
@@ -295,7 +295,7 @@ test('Era 12 Y2K cascades up to 7 echo dialogs then dismisses after clicking OK'
   assert.equal(cleared.trailCount, 0);
 });
 
-test('Era 12 Papercut slips behind cloud to peek, pulls star-lantern cord, illuminates shadowbox, and launches origami cranes', () => {
+test('Era 18 Papercut slips behind cloud to peek, pulls star-lantern cord, illuminates shadowbox, and launches origami cranes', () => {
   const before = evaluatePapercutChoreography(1.0);
   const pull = evaluatePapercutChoreography(2.95);
   const peek = evaluatePapercutChoreography(3.2);

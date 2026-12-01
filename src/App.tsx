@@ -580,7 +580,7 @@ export default function App() {
       if (!comp) return;
       const next = comp.applyDevtoolsAction(action);
       setDevtoolsState(next);
-      audioEngineRef.current?.playInteractionSfx('17-devtools', 'devtools-stretch', 0.65);
+      audioEngineRef.current?.playInteractionSfx('20-devtools', 'devtools-stretch', 0.65);
       if (!isPlayingRef.current) {
         pumpPausedTransient();
       }
@@ -614,7 +614,7 @@ export default function App() {
       {/* Intro: Handcrafted Archival Watercolor Journal Title Page (0:00–0:05) */}
       <IntroOverlay timeline={timeline} />
 
-      {/* Era 17: Live Browser Inspector Side Panel (synchronized to 16->17 border seam) */}
+      {/* Era 20: Live Browser Inspector Side Panel (synchronized to 19->20 border seam) */}
       <DevToolsOverlay
         timeline={timeline}
         devtoolsState={devtoolsState}
@@ -649,7 +649,7 @@ export default function App() {
         onToggleCollapsed={() => setIsDockCollapsed((c) => !c)}
       />
 
-      {/* 16-Stamp Quick-Jump Directory Modal */}
+      {/* 21-Stamp Quick-Jump Directory Modal */}
       <StampDirectoryModal
         open={directoryOpen}
         activeSegmentIndex={timeline.segmentIndex}

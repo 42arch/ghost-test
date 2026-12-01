@@ -44,7 +44,7 @@ test('generateMeteorShowerStreams produces deterministic multi-depth radiant str
   }
 });
 
-test('meteor shower maintains steady visible meteors throughout Era 16 playback', () => {
+test('meteor shower maintains steady visible meteors throughout Era 19 playback', () => {
   const streams = generateMeteorShowerStreams(36, 202616);
 
   for (let t = 0; t <= 6.0; t += 0.25) {

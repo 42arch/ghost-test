@@ -190,7 +190,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 4,
-    id: '03-stained-glass',
+    id: '04-stained-glass',
     slug: 'stained-glass',
     zhName: '哥特教堂彩绘玻璃',
     enName: 'Gothic Stained Glass',
@@ -218,7 +218,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 5,
-    id: '04-embroidery',
+    id: '05-embroidery',
     slug: 'embroidery',
     zhName: '中式织锦苏绣',
     enName: 'Suzhou Silk Embroidery',
@@ -246,7 +246,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 6,
-    id: '07-renaissance-parchment',
+    id: '06-renaissance-parchment',
     slug: 'renaissanceParchment',
     zhName: '文艺复兴羊皮纸手稿',
     enName: 'Renaissance Parchment Codex',
@@ -274,7 +274,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 7,
-    id: '05-zoetrope',
+    id: '07-zoetrope',
     slug: 'zoetrope',
     zhName: '维多利亚手摇走马灯',
     enName: 'Victorian Zoetrope',
@@ -302,7 +302,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 8,
-    id: '06-cyanotype',
+    id: '08-cyanotype',
     slug: 'cyanotype',
     zhName: '建筑蓝晒图纸',
     enName: 'Architectural Blueprint',
@@ -330,7 +330,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 9,
-    id: '07-bauhaus',
+    id: '09-bauhaus',
     slug: 'bauhaus',
     zhName: '包豪斯几何海报',
     enName: 'Bauhaus Constructivist Poster',
@@ -358,7 +358,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 10,
-    id: '08-rubberhose',
+    id: '10-rubberhose',
     slug: 'rubberhose',
     zhName: '黑白橡皮管动画',
     enName: 'Rubber-Hose Cel Animation',
@@ -386,7 +386,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 11,
-    id: '09-halftone',
+    id: '11-halftone',
     slug: 'halftone',
     zhName: '半色调彩色连环画',
     enName: 'CMYK Halftone Comic',
@@ -414,7 +414,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 12,
-    id: '10-oscilloscope',
+    id: '12-oscilloscope',
     slug: 'oscilloscope',
     zhName: '矢量示波器实验室',
     enName: 'Analog Vector Oscilloscope',
@@ -442,7 +442,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 13,
-    id: '11-neon',
+    id: '13-neon',
     slug: 'neon',
     zhName: '深夜街头霓虹灯牌',
     enName: 'Midnight Neon Signboard',
@@ -470,7 +470,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 14,
-    id: '12-pixel-game',
+    id: '14-pixel-game',
     slug: 'pixel8bit',
     zhName: '8-Bit 像素卡带',
     enName: '8-Bit Pixel Cartridge',
@@ -498,7 +498,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 15,
-    id: '13-lowpoly',
+    id: '15-lowpoly',
     slug: 'lowpoly',
     zhName: '早期 3D 渲染实验室',
     enName: 'Early 3D Rendering Lab',
@@ -526,7 +526,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 16,
-    id: '13b-claymation',
+    id: '16-claymation',
     slug: 'claymation',
     zhName: '黏土定格动画剧场',
     enName: 'Claymation Stop-Motion Theater',
@@ -554,7 +554,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 17,
-    id: '14-y2k-os',
+    id: '17-y2k-os',
     slug: 'y2k-os',
     zhName: '千禧年桌面操作系统',
     enName: 'Millennium Desktop OS',
@@ -582,7 +582,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 18,
-    id: '15-papercut',
+    id: '18-papercut',
     slug: 'papercut',
     zhName: '多层立体剪纸微缩盒',
     enName: 'Layered Papercut Diorama',
@@ -610,7 +610,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 19,
-    id: '16-particles',
+    id: '19-particles',
     slug: 'particles',
     zhName: '生成艺术粒子流场',
     enName: 'Generative Curl-Noise Field',
@@ -638,7 +638,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 20,
-    id: '17-devtools',
+    id: '20-devtools',
     slug: 'devtools',
     zhName: '实时浏览器审查元素',
     enName: 'Live Browser Inspector',
@@ -666,7 +666,7 @@ export const ERAS: readonly EraMetadata[] = [
   },
   {
     index: 21,
-    id: '16a-tiktok',
+    id: '21-tiktok',
     slug: 'tiktok',
     zhName: '竖屏短视频流',
     enName: 'Vertical Short-Video Feed',

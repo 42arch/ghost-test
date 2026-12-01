@@ -38,7 +38,7 @@ const SPEEDS = [0.5, 1, 1.5] as const;
 /**
  * Minimal Floating Bottom Control Dock.
  * Solid translucent dark archival ink backing (zero backdrop-filter over WebGL,
- * zero static pills, zero pulsing dots) with 17-segment color-coded draggable scrubber.
+ * zero static pills, zero pulsing dots) with 23-segment color-coded draggable scrubber.
  */
 export function ControlBar({
   timeline,
@@ -134,7 +134,7 @@ export function ControlBar({
 
       {!isCollapsed && (
         <div className="pointer-events-auto w-full rounded-xl bg-[#181512]/92 border border-[#D8C7AE]/22 shadow-[0_12px_36px_rgba(0,0,0,0.45)] px-3.5 py-2.5 flex flex-col gap-2">
-          {/* 17-Segment Color-Coded Scrubber Track */}
+          {/* 23-Segment Color-Coded Scrubber Track */}
           <div className="relative pt-1 pb-0.5">
             {hoverInfo && (
               <div
@@ -167,7 +167,7 @@ export function ControlBar({
               onKeyDown={handleTrackKeyDown}
               className="relative h-4 flex items-center cursor-pointer touch-none group"
             >
-              {/* 17 Era Color Swatch Segments */}
+              {/* 23 Segment Color Swatches */}
               <div className="w-full h-2 rounded-full overflow-hidden flex gap-[1.5px] bg-[#2C251E]">
                 {SEGMENTS.map((seg) => {
                   const widthPct = (seg.duration / TOTAL_DURATION) * 100;
