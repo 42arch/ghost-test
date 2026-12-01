@@ -1,0 +1,6 @@
+{
+  "name": "小幽灵的跨时代串门记",
+  "description": "一本会动的跨媒介视觉手账：跟随可爱的小幽灵沿着时代长廊穿框漫游15个视觉媒介时代的纯前端交互式代码动画。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
